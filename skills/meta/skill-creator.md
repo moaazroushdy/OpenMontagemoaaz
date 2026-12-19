@@ -110,3 +110,18 @@ Quick checks:
 - **No self-evaluation**: Without a rubric, the agent has no way to know if it followed the skill correctly.
 - **Missing prerequisites**: A skill that references `image_selector` but doesn't list it in prerequisites will confuse future agents.
 - **Over-engineering**: A 500-line skill for a simple task is worse than a 50-line one. Match complexity to the task.
+
+<!-- bounded-hill-climbing:v1 -->
+## Bounded Hill-Climb Contract
+
+Core mechanics: [skills/bounded-hill-climbing/SKILL.md](../bounded-hill-climbing/SKILL.md). Apply them to **Skill Creator — Meta Skill** — When you encounter a situation where no existing skill covers what you need to do, and the gap is reusable — not a one-off task. This skill teaches you to create new skills dynamically during a pipeline run.
+- **Candidates:** generate diverse packaging concepts differing by subject, visual tension, text hook, composition, and curiosity gap; screen cheaply before expensive production/judging.
+- **Objective (frozen before scoring):** silent comprehension 25, stop power 25, curiosity gap 20, title complementarity 15, safe-zone/small-size legibility 15.
+- **Hard gates:** 0–4 word text unless format proves otherwise; zero title duplication; safe zones; honest payoff; Arabic glyphs intact.
+- **Evidence:** Frame 0/card contact sheet, 168px and 120px tests, grayscale, safe-zone overlay, blind pairwise; proposer and judge stay separate where feasible, with blind randomised pairwise finalists for subjective choices.
+- **Budget:** micro = 3 candidates, beam 2, 1 refinement + 1 final round; standard = 5–8 screened to beam 3, max 2 refinement rounds here + max 3 final-whole rounds; deep only by explicit owner order with a written cap.
+- **Refinement:** keep a diverse beam/Pareto set, change one lever at a time (declare coupled surfaces), accept only improvement above evaluator noise with no hard-gate/guardrail regression, and revert losers.
+- **Stop:** target reached, 2 no-keep rounds, marginal gain inside noise/below threshold, evaluator disagreement dominates, or time/cost/render cap reached; one bounded bold jump only if budget remains.
+- **Final whole:** judge packaging with title, first 2 seconds, and actual payoff as one promise; then run the repo final-whole climb before ship/publish.
+- **Ledger:** record candidate, lever, evidence, score, gates, cost, keep/revert/beam decision, and next hypothesis in the repo hill-climb ledger.
+- **Viral Front Gate:** before production, this skill inherits Stage 0 seed/persona, demand, one promise, packaging/opening, retention, share/save, emotion, and score/gate; no script/render before pass or logged owner override.
